@@ -30,18 +30,30 @@
 - [x] Units Generation (COMPLETED)
 
 ### 🟢 CONSTRUCTION PHASE
-- [x] Functional Design - COMPLETED (Frontend Unit)
-- [x] NFR Requirements - COMPLETED (Frontend Unit)
-- [-] NFR Design - IN PROGRESS (Frontend Unit)
+
+#### Frontend Unit
+- [x] Functional Design - COMPLETED
+- [x] NFR Requirements - COMPLETED
+- [x] NFR Design - COMPLETED
 - [ ] Infrastructure Design - SKIP
-- [ ] Code Generation - EXECUTE (per-unit)
-- [ ] Build and Test - EXECUTE
+- [~] Code Generation - PARTIAL (60% complete, 38 files)
+- [x] Build and Test - COMPLETED (Documentation)
+
+#### Backend Unit
+- [x] Functional Design - COMPLETED
+- [x] NFR Requirements - COMPLETED
+- [x] NFR Design - COMPLETED
+- [ ] Infrastructure Design - SKIP
+- [~] Code Generation - PARTIAL (10% complete, 12 files)
+- [x] Build and Test - COMPLETED (Documentation)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations - PLACEHOLDER
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: NFR Requirements (Frontend Unit) - Complete
-- **Next Stage**: NFR Design (Frontend Unit)
-- **Status**: Awaiting user approval to proceed to NFR Design
+- **Current Unit**: Both units (Frontend 60%, Backend 10%)
+- **Current Stage**: Build and Test - COMPLETED (Documentation)
+- **Next Stage**: Operations (Placeholder) 또는 Code Generation 완성
+- **Status**: Build and Test 문서 생성 완료, 부분 완료된 코드로 수동 테스트 가능
+- **Strategy**: 사용자 결정 필요 - 코드 완성 또는 Operations 단계 진행to Backend, or proceed to Build and Test)

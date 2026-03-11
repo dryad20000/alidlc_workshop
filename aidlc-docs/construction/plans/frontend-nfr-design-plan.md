@@ -9,35 +9,35 @@ Frontend Unit의 NFR 설계를 수행합니다. NFR 요구사항을 충족하기
 ## Execution Steps
 
 ### Step 1: Performance Patterns
-- [ ] 이미지 Lazy Loading 패턴 설계
-- [ ] 가상 스크롤 패턴 설계 (대량 메뉴)
-- [ ] 동적 Polling 패턴 설계
-- [ ] 캐싱 전략 설계
+- [x] 이미지 Lazy Loading 패턴 설계
+- [x] 가상 스크롤 패턴 설계 (대량 메뉴)
+- [x] 동적 Polling 패턴 설계
+- [x] 캐싱 전략 설계
 
 ### Step 2: Security Patterns
-- [ ] CSP 설정 패턴
-- [ ] Cookie 보안 패턴
-- [ ] XSS 방어 패턴
-- [ ] 민감 정보 마스킹 패턴
+- [x] CSP 설정 패턴
+- [x] Cookie 보안 패턴
+- [x] XSS 방어 패턴
+- [x] 민감 정보 마스킹 패턴
 
 ### Step 3: Resilience Patterns
-- [ ] API 에러 처리 패턴
-- [ ] 재시도 메커니즘 패턴
-- [ ] 네트워크 오프라인 처리 패턴
-- [ ] 상태 복원 패턴
+- [x] API 에러 처리 패턴
+- [x] 재시도 메커니즘 패턴
+- [x] 네트워크 오프라인 처리 패턴
+- [x] 상태 복원 패턴
 
 ### Step 4: Usability Patterns
-- [ ] 접근성 패턴 (WCAG 2.1 Level A)
-- [ ] 반응형 디자인 패턴
-- [ ] 다국어 지원 패턴 (i18n)
-- [ ] 로딩 상태 표시 패턴
+- [x] 접근성 패턴 (WCAG 2.1 Level A)
+- [x] 반응형 디자인 패턴
+- [x] 다국어 지원 패턴 (i18n)
+- [x] 로딩 상태 표시 패턴
 
 ### Step 5: Logical Components
-- [ ] API Client 설계
-- [ ] Polling Service 설계
-- [ ] Store (상태 관리) 설계
-- [ ] Logger 설계
-- [ ] i18n Service 설계
+- [x] API Client 설계
+- [x] Polling Service 설계
+- [x] Store (상태 관리) 설계
+- [x] Logger 설계
+- [x] i18n Service 설계
 
 ---
 

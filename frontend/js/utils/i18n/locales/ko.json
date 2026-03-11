@@ -1,0 +1,65 @@
+{
+  "common": {
+    "confirm": "확인",
+    "cancel": "취소",
+    "save": "저장",
+    "delete": "삭제",
+    "edit": "수정",
+    "close": "닫기",
+    "loading": "로딩 중...",
+    "error": "오류",
+    "success": "성공",
+    "warning": "경고",
+    "info": "정보"
+  },
+  "menu": {
+    "title": "메뉴",
+    "category": "카테고리",
+    "price": "가격",
+    "description": "설명",
+    "soldOut": "품절",
+    "addToCart": "장바구니에 담기",
+    "quantity": "수량"
+  },
+  "cart": {
+    "title": "장바구니",
+    "empty": "장바구니가 비어있습니다",
+    "total": "총 금액",
+    "order": "주문하기",
+    "clear": "비우기"
+  },
+  "order": {
+    "title": "주문",
+    "history": "주문 내역",
+    "status": "상태",
+    "pending": "대기중",
+    "preparing": "준비중",
+    "completed": "완료",
+    "orderNumber": "주문번호",
+    "orderTime": "주문시간",
+    "totalAmount": "총 금액"
+  },
+  "admin": {
+    "login": "관리자 로그인",
+    "logout": "로그아웃",
+    "dashboard": "대시보드",
+    "orderMonitor": "주문 모니터링",
+    "tableManagement": "테이블 관리",
+    "menuManagement": "메뉴 관리"
+  },
+  "error": {
+    "networkError": "네트워크 오류가 발생했습니다",
+    "serverError": "서버 오류가 발생했습니다",
+    "notFound": "요청한 정보를 찾을 수 없습니다",
+    "unauthorized": "인증이 필요합니다",
+    "forbidden": "접근 권한이 없습니다",
+    "contactAdmin": "관리자에게 문의하세요"
+  },
+  "message": {
+    "orderSuccess": "주문이 완료되었습니다",
+    "orderFailed": "주문에 실패했습니다",
+    "loginSuccess": "로그인되었습니다",
+    "loginFailed": "로그인에 실패했습니다",
+    "logoutSuccess": "로그아웃되었습니다"
+  }
+}

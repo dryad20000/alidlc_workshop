@@ -1,0 +1,65 @@
+{
+  "common": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Information"
+  },
+  "menu": {
+    "title": "Menu",
+    "category": "Category",
+    "price": "Price",
+    "description": "Description",
+    "soldOut": "Sold Out",
+    "addToCart": "Add to Cart",
+    "quantity": "Quantity"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty",
+    "total": "Total",
+    "order": "Place Order",
+    "clear": "Clear"
+  },
+  "order": {
+    "title": "Order",
+    "history": "Order History",
+    "status": "Status",
+    "pending": "Pending",
+    "preparing": "Preparing",
+    "completed": "Completed",
+    "orderNumber": "Order Number",
+    "orderTime": "Order Time",
+    "totalAmount": "Total Amount"
+  },
+  "admin": {
+    "login": "Admin Login",
+    "logout": "Logout",
+    "dashboard": "Dashboard",
+    "orderMonitor": "Order Monitor",
+    "tableManagement": "Table Management",
+    "menuManagement": "Menu Management"
+  },
+  "error": {
+    "networkError": "Network error occurred",
+    "serverError": "Server error occurred",
+    "notFound": "Requested information not found",
+    "unauthorized": "Authentication required",
+    "forbidden": "Access denied",
+    "contactAdmin": "Please contact administrator"
+  },
+  "message": {
+    "orderSuccess": "Order placed successfully",
+    "orderFailed": "Order failed",
+    "loginSuccess": "Logged in successfully",
+    "loginFailed": "Login failed",
+    "logoutSuccess": "Logged out successfully"
+  }
+}
