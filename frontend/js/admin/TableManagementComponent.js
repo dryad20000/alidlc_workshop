@@ -4,16 +4,16 @@
  */
 
 import ApiClient from '../shared/ApiClient.js';
-import Logger from '../shared/Logger.js';
+import logger from '../shared/Logger.js';
 import ToastNotification from '../shared/ToastNotification.js';
 import ConfirmModal from '../shared/ConfirmModal.js';
 import XSSDefense from '../utils/XSSDefense.js';
-import { i18n } from '../utils/i18n/I18nService.js';
+import i18nService from '../utils/i18n/I18nService.js';
 
 class TableManagementComponent {
   constructor() {
     this.apiClient = new ApiClient();
-    this.logger = new Logger();
+    this.logger = logger;
     this.toast = new ToastNotification();
     this.confirmModal = new ConfirmModal();
     this.xss = new XSSDefense();
@@ -27,7 +27,7 @@ class TableManagementComponent {
    */
   async loadTables() {
     try {
-      const response = await this.apiClient.get('/api/admin/tables');
+      const response = await this.apiClient.get('/admin/tables');
       
       if (response.success) {
         this.tables = response.data;
@@ -36,8 +36,8 @@ class TableManagementComponent {
       
       throw new Error('Failed to load tables');
     } catch (error) {
-      this.logger.error('Failed to load tables', error);
-      this.toast.show(i18n.t('admin.tableLoadFailed'), 'error');
+      this.logger.logError(error, { context: 'Failed to load tables' });
+      this.toast.show(i18nService.t('admin.tableLoadFailed'), 'error');
       return [];
     }
   }
@@ -49,8 +49,8 @@ class TableManagementComponent {
   async deleteOrder(orderId) {
     try {
       const confirmed = await this.confirmModal.show(
-        i18n.t('admin.confirmDeleteOrder'),
-        i18n.t('admin.confirmDeleteOrderMessage')
+        i18nService.t('admin.confirmDeleteOrder'),
+        i18nService.t('admin.confirmDeleteOrderMessage')
       );
 
       if (!confirmed) return false;
@@ -58,7 +58,7 @@ class TableManagementComponent {
       const response = await this.apiClient.delete(`/api/admin/orders/${orderId}`);
 
       if (response.success) {
-        this.toast.show(i18n.t('admin.orderDeleted'), 'success');
+        this.toast.show(i18nService.t('admin.orderDeleted'), 'success');
         await this.loadTables();
         this.render(document.querySelector('.main-content'));
         return true;
@@ -66,8 +66,8 @@ class TableManagementComponent {
 
       throw new Error('Failed to delete order');
     } catch (error) {
-      this.logger.error('Failed to delete order', error);
-      this.toast.show(i18n.t('admin.orderDeleteFailed'), 'error');
+      this.logger.logError(error, { context: 'Failed to delete order' });
+      this.toast.show(i18nService.t('admin.orderDeleteFailed'), 'error');
       return false;
     }
   }
@@ -79,8 +79,8 @@ class TableManagementComponent {
   async endTableSession(tableNumber) {
     try {
       const confirmed = await this.confirmModal.show(
-        i18n.t('admin.confirmEndSession'),
-        i18n.t('admin.confirmEndSessionMessage', { table: tableNumber })
+        i18nService.t('admin.confirmEndSession'),
+        i18nService.t('admin.confirmEndSessionMessage', { table: tableNumber })
       );
 
       if (!confirmed) return false;
@@ -88,7 +88,7 @@ class TableManagementComponent {
       const response = await this.apiClient.post(`/api/admin/tables/${tableNumber}/end-session`);
 
       if (response.success) {
-        this.toast.show(i18n.t('admin.sessionEnded'), 'success');
+        this.toast.show(i18nService.t('admin.sessionEnded'), 'success');
         await this.loadTables();
         this.render(document.querySelector('.main-content'));
         return true;
@@ -96,8 +96,8 @@ class TableManagementComponent {
 
       throw new Error('Failed to end session');
     } catch (error) {
-      this.logger.error('Failed to end session', error);
-      this.toast.show(i18n.t('admin.sessionEndFailed'), 'error');
+      this.logger.logError(error, { context: 'Failed to end session' });
+      this.toast.show(i18nService.t('admin.sessionEndFailed'), 'error');
       return false;
     }
   }
@@ -110,7 +110,7 @@ class TableManagementComponent {
    */
   async loadOrderHistory(tableNumber, startDate, endDate) {
     try {
-      const response = await this.apiClient.get('/api/admin/orders/history', {
+      const response = await this.apiClient.get('/admin/orders/history', {
         params: {
           tableNumber,
           startDate,
@@ -124,8 +124,8 @@ class TableManagementComponent {
 
       throw new Error('Failed to load order history');
     } catch (error) {
-      this.logger.error('Failed to load order history', error);
-      this.toast.show(i18n.t('admin.historyLoadFailed'), 'error');
+      this.logger.logError(error, { context: 'Failed to load order history' });
+      this.toast.show(i18nService.t('admin.historyLoadFailed'), 'error');
       return [];
     }
   }
@@ -144,17 +144,17 @@ class TableManagementComponent {
     // 모달 구현
     const modalHtml = `
       <div class="order-history-modal">
-        <h3>${i18n.t('admin.orderHistory')} - ${i18n.t('admin.table')} ${tableNumber}</h3>
+        <h3>${i18nService.t('admin.orderHistory')} - ${i18nService.t('admin.table')} ${tableNumber}</h3>
         <div class="date-filter">
           <label>
-            ${i18n.t('admin.startDate')}:
+            ${i18nService.t('admin.startDate')}:
             <input type="date" class="filter-start-date" value="${startDate}">
           </label>
           <label>
-            ${i18n.t('admin.endDate')}:
+            ${i18nService.t('admin.endDate')}:
             <input type="date" class="filter-end-date" value="${endDate}">
           </label>
-          <button class="btn-filter">${i18n.t('admin.filter')}</button>
+          <button class="btn-filter">${i18nService.t('admin.filter')}</button>
         </div>
         <ul class="history-list">
           ${history.map(order => `
@@ -170,7 +170,7 @@ class TableManagementComponent {
                   `).join('')}
                 </ul>
                 <p class="order-total">
-                  ${i18n.t('order.total')}: ${order.totalAmount.toLocaleString()}${i18n.t('common.currency')}
+                  ${i18nService.t('order.total')}: ${order.totalAmount.toLocaleString()}${i18nService.t('common.currency')}
                 </p>
               </div>
             </li>
@@ -192,23 +192,23 @@ class TableManagementComponent {
 
     const tableHtml = `
       <div class="table-management-container">
-        <h2>${i18n.t('admin.tableManagement')}</h2>
+        <h2>${i18nService.t('admin.tableManagement')}</h2>
         <div class="table-list" role="list">
           ${tables.map(table => `
             <div class="table-item" role="listitem" data-table="${table.tableNumber}">
-              <h3>${i18n.t('admin.table')} ${table.tableNumber}</h3>
+              <h3>${i18nService.t('admin.table')} ${table.tableNumber}</h3>
               <div class="table-info">
                 <p class="table-status ${table.isActive ? 'active' : 'inactive'}">
-                  ${table.isActive ? i18n.t('admin.active') : i18n.t('admin.inactive')}
+                  ${table.isActive ? i18nService.t('admin.active') : i18nService.t('admin.inactive')}
                 </p>
                 ${table.currentOrders && table.currentOrders.length > 0 ? `
                   <ul class="current-orders">
                     ${table.currentOrders.map(order => `
                       <li>
                         #${this.xss.escape(order.orderNumber)} - 
-                        ${i18n.t(`order.status.${order.status.toLowerCase()}`)}
+                        ${i18nService.t(`order.status.${order.status.toLowerCase()}`)}
                         <button class="btn-delete-order" data-order-id="${order.orderId}">
-                          ${i18n.t('admin.delete')}
+                          ${i18nService.t('admin.delete')}
                         </button>
                       </li>
                     `).join('')}
@@ -218,11 +218,11 @@ class TableManagementComponent {
               <div class="table-actions">
                 ${table.isActive ? `
                   <button class="btn-end-session" data-table="${table.tableNumber}">
-                    ${i18n.t('admin.endSession')}
+                    ${i18nService.t('admin.endSession')}
                   </button>
                 ` : ''}
                 <button class="btn-view-history" data-table="${table.tableNumber}">
-                  ${i18n.t('admin.viewHistory')}
+                  ${i18nService.t('admin.viewHistory')}
                 </button>
               </div>
             </div>

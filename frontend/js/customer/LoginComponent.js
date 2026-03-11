@@ -5,15 +5,15 @@
 
 import CookieManager from '../shared/CookieManager.js';
 import ApiClient from '../shared/ApiClient.js';
-import Logger from '../shared/Logger.js';
+import logger from '../shared/Logger.js';
 import ToastNotification from '../shared/ToastNotification.js';
-import { i18n } from '../utils/i18n/I18nService.js';
+import i18nService from '../utils/i18n/I18nService.js';
 
 class LoginComponent {
   constructor() {
     this.cookieManager = new CookieManager();
     this.apiClient = new ApiClient();
-    this.logger = new Logger();
+    this.logger = logger;
     this.toast = new ToastNotification();
   }
 
@@ -33,7 +33,7 @@ class LoginComponent {
       }
 
       // 자동 로그인 API 호출
-      const response = await this.apiClient.post('/api/customer/auto-login', {
+      const response = await this.apiClient.post('/customer/auto-login', {
         tableNumber,
         sessionId
       });
@@ -43,19 +43,19 @@ class LoginComponent {
         this.cookieManager.set('sessionId', response.data.sessionId, 16); // 16시간
         this.cookieManager.set('tableNumber', response.data.tableNumber, 16);
         
-        this.toast.show(i18n.t('login.autoLoginSuccess'), 'success');
+        this.toast.show(i18nService.t('login.autoLoginSuccess'), 'success');
         return response.data;
       }
 
       return null;
     } catch (error) {
-      this.logger.error('Auto login failed', error);
+      this.logger.logError(error, { context: 'Auto login failed' });
       
       // 자동 로그인 실패 시 관리자에게 알림
       await this.notifyAdminLoginFailure(tableNumber);
       
       // 사용자에게 메시지 표시
-      this.toast.show(i18n.t('login.autoLoginFailed'), 'error');
+      this.toast.show(i18nService.t('login.autoLoginFailed'), 'error');
       
       return null;
     }
@@ -67,13 +67,13 @@ class LoginComponent {
    */
   async notifyAdminLoginFailure(tableNumber) {
     try {
-      await this.apiClient.post('/api/admin/notifications', {
+      await this.apiClient.post('/admin/notifications', {
         type: 'LOGIN_FAILURE',
         tableNumber,
         message: `Table ${tableNumber} auto-login failed`
       });
     } catch (error) {
-      this.logger.error('Failed to notify admin', error);
+      this.logger.logError(error, { context: 'Failed to notify admin' });
     }
   }
 
@@ -84,10 +84,10 @@ class LoginComponent {
   renderInitialSetup(container) {
     container.innerHTML = `
       <div class="initial-setup">
-        <h2>${i18n.t('login.initialSetup')}</h2>
-        <p>${i18n.t('login.contactAdmin')}</p>
+        <h2>${i18nService.t('login.initialSetup')}</h2>
+        <p>${i18nService.t('login.contactAdmin')}</p>
         <div class="setup-instructions">
-          <p>${i18n.t('login.setupInstructions')}</p>
+          <p>${i18nService.t('login.setupInstructions')}</p>
         </div>
       </div>
     `;
@@ -99,7 +99,7 @@ class LoginComponent {
   logout() {
     this.cookieManager.delete('sessionId');
     this.cookieManager.delete('tableNumber');
-    this.toast.show(i18n.t('login.logoutSuccess'), 'info');
+    this.toast.show(i18nService.t('login.logoutSuccess'), 'info');
   }
 }
 

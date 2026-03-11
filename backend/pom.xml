@@ -66,11 +66,8 @@
         </dependency>
 
 
-        <!-- Cache -->
-        <dependency>
-            <groupId>org.ehcache</groupId>
-            <artifactId>ehcache</artifactId>
-        </dependency>
+        <!-- Cache - Using Spring Boot default (Caffeine) -->
+        <!-- Ehcache removed due to dependency conflicts -->
 
         <!-- Resilience4j -->
         <dependency>

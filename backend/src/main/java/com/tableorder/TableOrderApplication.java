@@ -13,7 +13,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 public class TableOrderApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(TableOrderApplication.java, args);
+        SpringApplication.run(TableOrderApplication.class, args);
     }
 
 }

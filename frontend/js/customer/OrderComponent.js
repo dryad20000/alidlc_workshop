@@ -5,17 +5,17 @@
 
 import ApiClient from '../shared/ApiClient.js';
 import PollingService from '../shared/PollingService.js';
-import Logger from '../shared/Logger.js';
+import logger from '../shared/Logger.js';
 import Store from '../shared/Store.js';
 import ToastNotification from '../shared/ToastNotification.js';
 import XSSDefense from '../utils/XSSDefense.js';
-import { i18n } from '../utils/i18n/I18nService.js';
+import i18nService from '../utils/i18n/I18nService.js';
 
 class OrderComponent {
   constructor() {
     this.apiClient = new ApiClient();
     this.pollingService = new PollingService();
-    this.logger = new Logger();
+    this.logger = logger;
     this.store = new Store();
     this.toast = new ToastNotification();
     this.xss = new XSSDefense();
@@ -30,7 +30,7 @@ class OrderComponent {
    */
   async createOrder(cartItems) {
     try {
-      const response = await this.apiClient.post('/api/customer/orders', {
+      const response = await this.apiClient.post('/customer/orders', {
         items: cartItems.map(item => ({
           menuId: item.menuId,
           quantity: item.quantity,
@@ -39,7 +39,7 @@ class OrderComponent {
       });
 
       if (response.success) {
-        this.toast.show(i18n.t('order.createSuccess'), 'success');
+        this.toast.show(i18nService.t('order.createSuccess'), 'success');
         
         // 3초 후 주문 내역으로 리다이렉트
         setTimeout(() => {
@@ -51,8 +51,8 @@ class OrderComponent {
 
       throw new Error('Failed to create order');
     } catch (error) {
-      this.logger.error('Failed to create order', error);
-      this.toast.show(i18n.t('order.createFailed'), 'error');
+      this.logger.logError(error, { context: 'Failed to create order' });
+      this.toast.show(i18nService.t('order.createFailed'), 'error');
       throw error;
     }
   }
@@ -63,7 +63,7 @@ class OrderComponent {
    */
   async loadOrders() {
     try {
-      const response = await this.apiClient.get('/api/customer/orders');
+      const response = await this.apiClient.get('/customer/orders');
       
       if (response.success) {
         this.currentOrders = response.data;
@@ -73,8 +73,8 @@ class OrderComponent {
       
       throw new Error('Failed to load orders');
     } catch (error) {
-      this.logger.error('Failed to load orders', error);
-      this.toast.show(i18n.t('order.loadFailed'), 'error');
+      this.logger.logError(error, { context: 'Failed to load orders' });
+      this.toast.show(i18nService.t('order.loadFailed'), 'error');
       return [];
     }
   }
@@ -131,17 +131,17 @@ class OrderComponent {
 
     const ordersHtml = `
       <div class="order-history-container">
-        <h2>${i18n.t('order.history')}</h2>
+        <h2>${i18nService.t('order.history')}</h2>
         ${orders.length === 0 ? 
-          `<p class="no-orders">${i18n.t('order.noOrders')}</p>` :
+          `<p class="no-orders">${i18nService.t('order.noOrders')}</p>` :
           `
           <ul class="order-list" role="list">
             ${orders.map(order => `
               <li class="order-item" role="listitem" data-order-id="${order.orderId}">
                 <div class="order-header">
-                  <h3>${i18n.t('order.orderNumber')}: ${this.xss.escape(order.orderNumber)}</h3>
+                  <h3>${i18nService.t('order.orderNumber')}: ${this.xss.escape(order.orderNumber)}</h3>
                   <span class="order-status status-${order.status.toLowerCase()}">
-                    ${i18n.t(`order.status.${order.status.toLowerCase()}`)}
+                    ${i18nService.t(`order.status.${order.status.toLowerCase()}`)}
                   </span>
                 </div>
                 <div class="order-details">
@@ -150,18 +150,18 @@ class OrderComponent {
                     ${order.items.map(item => `
                       <li>
                         ${this.xss.escape(item.menuName)} x ${item.quantity} 
-                        (${item.unitPrice.toLocaleString()}${i18n.t('common.currency')})
+                        (${item.unitPrice.toLocaleString()}${i18nService.t('common.currency')})
                       </li>
                     `).join('')}
                   </ul>
                   <p class="order-total">
-                    ${i18n.t('order.total')}: ${order.totalAmount.toLocaleString()}${i18n.t('common.currency')}
+                    ${i18nService.t('order.total')}: ${order.totalAmount.toLocaleString()}${i18nService.t('common.currency')}
                   </p>
                 </div>
               </li>
             `).join('')}
           </ul>
-          <button class="btn-back-to-menu">${i18n.t('order.backToMenu')}</button>
+          <button class="btn-back-to-menu">${i18nService.t('order.backToMenu')}</button>
           `
         }
       </div>
@@ -189,9 +189,9 @@ class OrderComponent {
     const ordersHtml = this.currentOrders.map(order => `
       <li class="order-item" role="listitem" data-order-id="${order.orderId}">
         <div class="order-header">
-          <h3>${i18n.t('order.orderNumber')}: ${this.xss.escape(order.orderNumber)}</h3>
+          <h3>${i18nService.t('order.orderNumber')}: ${this.xss.escape(order.orderNumber)}</h3>
           <span class="order-status status-${order.status.toLowerCase()}">
-            ${i18n.t(`order.status.${order.status.toLowerCase()}`)}
+            ${i18nService.t(`order.status.${order.status.toLowerCase()}`)}
           </span>
         </div>
         <div class="order-details">
@@ -200,12 +200,12 @@ class OrderComponent {
             ${order.items.map(item => `
               <li>
                 ${this.xss.escape(item.menuName)} x ${item.quantity} 
-                (${item.unitPrice.toLocaleString()}${i18n.t('common.currency')})
+                (${item.unitPrice.toLocaleString()}${i18nService.t('common.currency')})
               </li>
             `).join('')}
           </ul>
           <p class="order-total">
-            ${i18n.t('order.total')}: ${order.totalAmount.toLocaleString()}${i18n.t('common.currency')}
+            ${i18nService.t('order.total')}: ${order.totalAmount.toLocaleString()}${i18nService.t('common.currency')}
           </p>
         </div>
       </li>

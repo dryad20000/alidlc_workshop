@@ -6,7 +6,7 @@ spring:
     active: dev
 
   datasource:
-    url: jdbc:mysql://localhost:3306/tableorder?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8
+    url: jdbc:mysql://localhost:3306/tableorder?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:password}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -36,9 +36,7 @@ spring:
       continue-on-error: true
 
   cache:
-    type: ehcache
-    ehcache:
-      config: classpath:ehcache.xml
+    type: simple  # Using Spring Boot default simple cache
 
   security:
     user:

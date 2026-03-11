@@ -5,17 +5,17 @@
 
 import ApiClient from '../shared/ApiClient.js';
 import PollingService from '../shared/PollingService.js';
-import Logger from '../shared/Logger.js';
+import logger from '../shared/Logger.js';
 import Store from '../shared/Store.js';
 import ToastNotification from '../shared/ToastNotification.js';
 import XSSDefense from '../utils/XSSDefense.js';
-import { i18n } from '../utils/i18n/I18nService.js';
+import i18nService from '../utils/i18n/I18nService.js';
 
 class OrderMonitorComponent {
   constructor() {
     this.apiClient = new ApiClient();
     this.pollingService = new PollingService();
-    this.logger = new Logger();
+    this.logger = logger;
     this.store = new Store();
     this.toast = new ToastNotification();
     this.xss = new XSSDefense();
@@ -30,7 +30,7 @@ class OrderMonitorComponent {
    */
   async loadOrders() {
     try {
-      const response = await this.apiClient.get('/api/admin/orders');
+      const response = await this.apiClient.get('/admin/orders');
       
       if (response.success) {
         // 신규 주문 감지
@@ -40,7 +40,7 @@ class OrderMonitorComponent {
         
         newOrders.forEach(order => {
           this.newOrderIds.add(order.orderId);
-          this.toast.show(i18n.t('admin.newOrder', { table: order.tableNumber }), 'info');
+          this.toast.show(i18nService.t('admin.newOrder', { table: order.tableNumber }), 'info');
         });
         
         this.currentOrders = response.data;
@@ -50,7 +50,7 @@ class OrderMonitorComponent {
       
       throw new Error('Failed to load orders');
     } catch (error) {
-      this.logger.error('Failed to load orders', error);
+      this.logger.logError(error, { context: 'Failed to load orders' });
       return [];
     }
   }
@@ -98,7 +98,7 @@ class OrderMonitorComponent {
       });
 
       if (response.success) {
-        this.toast.show(i18n.t('admin.orderStatusUpdated'), 'success');
+        this.toast.show(i18nService.t('admin.orderStatusUpdated'), 'success');
         await this.loadOrders();
         this.renderOrders();
         return true;
@@ -106,8 +106,8 @@ class OrderMonitorComponent {
 
       throw new Error('Failed to update order status');
     } catch (error) {
-      this.logger.error('Failed to update order status', error);
-      this.toast.show(i18n.t('admin.orderStatusUpdateFailed'), 'error');
+      this.logger.logError(error, { context: 'Failed to update order status' });
+      this.toast.show(i18nService.t('admin.orderStatusUpdateFailed'), 'error');
       return false;
     }
   }
@@ -130,7 +130,7 @@ class OrderMonitorComponent {
 
     const gridHtml = `
       <div class="order-monitor-container">
-        <h2>${i18n.t('admin.orderMonitor')}</h2>
+        <h2>${i18nService.t('admin.orderMonitor')}</h2>
         <div class="table-grid" role="list">
           ${Object.keys(ordersByTable).map(tableNumber => {
             const tableOrders = ordersByTable[tableNumber];
@@ -140,7 +140,7 @@ class OrderMonitorComponent {
               <div class="table-card ${hasNewOrder ? 'has-new-order' : ''}" 
                    role="listitem"
                    data-table="${tableNumber}">
-                <h3>${i18n.t('admin.table')} ${tableNumber}</h3>
+                <h3>${i18nService.t('admin.table')} ${tableNumber}</h3>
                 <ul class="table-orders">
                   ${tableOrders.map(order => `
                     <li class="order-item ${this.newOrderIds.has(order.orderId) ? 'new-order' : ''}"
@@ -148,22 +148,22 @@ class OrderMonitorComponent {
                       <div class="order-header">
                         <span class="order-number">#${this.xss.escape(order.orderNumber)}</span>
                         <span class="order-status status-${order.status.toLowerCase()}">
-                          ${i18n.t(`order.status.${order.status.toLowerCase()}`)}
+                          ${i18nService.t(`order.status.${order.status.toLowerCase()}`)}
                         </span>
                       </div>
                       <div class="order-actions">
                         ${order.status === 'PENDING' ? 
                           `<button class="btn-accept" data-order-id="${order.orderId}">
-                            ${i18n.t('admin.acceptOrder')}
+                            ${i18nService.t('admin.acceptOrder')}
                           </button>` : ''
                         }
                         ${order.status === 'ACCEPTED' ? 
                           `<button class="btn-complete" data-order-id="${order.orderId}">
-                            ${i18n.t('admin.completeOrder')}
+                            ${i18nService.t('admin.completeOrder')}
                           </button>` : ''
                         }
                         <button class="btn-view-detail" data-order-id="${order.orderId}">
-                          ${i18n.t('admin.viewDetail')}
+                          ${i18nService.t('admin.viewDetail')}
                         </button>
                       </div>
                     </li>
@@ -209,7 +209,7 @@ class OrderMonitorComponent {
         <div class="table-card ${hasNewOrder ? 'has-new-order' : ''}" 
              role="listitem"
              data-table="${tableNumber}">
-          <h3>${i18n.t('admin.table')} ${tableNumber}</h3>
+          <h3>${i18nService.t('admin.table')} ${tableNumber}</h3>
           <ul class="table-orders">
             ${tableOrders.map(order => `
               <li class="order-item ${this.newOrderIds.has(order.orderId) ? 'new-order' : ''}"
@@ -217,22 +217,22 @@ class OrderMonitorComponent {
                 <div class="order-header">
                   <span class="order-number">#${this.xss.escape(order.orderNumber)}</span>
                   <span class="order-status status-${order.status.toLowerCase()}">
-                    ${i18n.t(`order.status.${order.status.toLowerCase()}`)}
+                    ${i18nService.t(`order.status.${order.status.toLowerCase()}`)}
                   </span>
                 </div>
                 <div class="order-actions">
                   ${order.status === 'PENDING' ? 
                     `<button class="btn-accept" data-order-id="${order.orderId}">
-                      ${i18n.t('admin.acceptOrder')}
+                      ${i18nService.t('admin.acceptOrder')}
                     </button>` : ''
                   }
                   ${order.status === 'ACCEPTED' ? 
                     `<button class="btn-complete" data-order-id="${order.orderId}">
-                      ${i18n.t('admin.completeOrder')}
+                      ${i18nService.t('admin.completeOrder')}
                     </button>` : ''
                   }
                   <button class="btn-view-detail" data-order-id="${order.orderId}">
-                    ${i18n.t('admin.viewDetail')}
+                    ${i18nService.t('admin.viewDetail')}
                   </button>
                 </div>
               </li>

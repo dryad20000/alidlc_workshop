@@ -69,6 +69,4 @@ const CONFIG = {
 };
 
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = CONFIG;
-}
+export default CONFIG;

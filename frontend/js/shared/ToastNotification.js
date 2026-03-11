@@ -3,6 +3,9 @@
  * 사용자 피드백 메시지 표시 (화면 상단 중앙)
  */
 
+import config from '../../config.js';
+import XSSDefense from '../utils/XSSDefense.js';
+
 class ToastNotification {
   constructor() {
     this.container = null;
@@ -17,7 +20,7 @@ class ToastNotification {
    * @param {string} type - 타입 (success, error, info, warning)
    * @param {number} duration - 표시 시간 (밀리초)
    */
-  show(message, type = 'info', duration = CONFIG.UI.TOAST_DURATION) {
+  show(message, type = 'info', duration = config.UI.TOAST_DURATION) {
     // 기존 토스트 숨김
     if (this.currentToast) {
       this.hide();
@@ -170,10 +173,5 @@ class ToastNotification {
   }
 }
 
-// 싱글톤 인스턴스
-const toastNotification = new ToastNotification();
-
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = toastNotification;
-}
+export default ToastNotification;

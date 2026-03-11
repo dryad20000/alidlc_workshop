@@ -3,6 +3,8 @@
  * 로딩 상태 표시 (전체 화면 오버레이)
  */
 
+import XSSDefense from '../utils/XSSDefense.js';
+
 class LoadingSpinner {
   constructor() {
     this.overlay = null;
@@ -109,10 +111,5 @@ class LoadingSpinner {
   }
 }
 
-// 싱글톤 인스턴스
-const loadingSpinner = new LoadingSpinner();
-
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = loadingSpinner;
-}
+export default LoadingSpinner;

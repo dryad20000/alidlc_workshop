@@ -3,6 +3,8 @@
  * 전역 상태 관리 (간단한 Store 패턴)
  */
 
+import config from '../../config.js';
+
 class Store {
   constructor() {
     this.state = {
@@ -32,7 +34,7 @@ class Store {
       orders: {
         currentOrders: [],
         isPolling: false,
-        pollingInterval: CONFIG.POLLING.INITIAL_INTERVAL,
+        pollingInterval: config.POLLING.INITIAL_INTERVAL,
       },
       
       // UI 상태
@@ -172,7 +174,7 @@ class Store {
         orders: {
           currentOrders: [],
           isPolling: false,
-          pollingInterval: CONFIG.POLLING.INITIAL_INTERVAL,
+          pollingInterval: config.POLLING.INITIAL_INTERVAL,
         },
         ui: {
           isLoading: false,
@@ -208,7 +210,7 @@ class Store {
       'menu.menus': [],
       'orders.currentOrders': [],
       'orders.isPolling': false,
-      'orders.pollingInterval': CONFIG.POLLING.INITIAL_INTERVAL,
+      'orders.pollingInterval': config.POLLING.INITIAL_INTERVAL,
       'ui.isLoading': false,
       'ui.loadingMessage': '',
       'ui.toastMessage': '',
@@ -219,10 +221,5 @@ class Store {
   }
 }
 
-// 싱글톤 인스턴스
-const store = new Store();
-
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = store;
-}
+export default Store;

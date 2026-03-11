@@ -3,11 +3,25 @@
  * Backend API 통신 처리
  */
 
+import LoadingSpinner from './LoadingSpinner.js';
+import logger from './Logger.js';
+import ErrorTracker from './ErrorTracker.js';
+import ToastNotification from './ToastNotification.js';
+import CookieManager from './CookieManager.js';
+import config from '../../config.js';
+
 class ApiClient {
   constructor() {
-    this.baseURL = CONFIG.API_BASE_URL;
-    this.timeout = CONFIG.API_TIMEOUT;
+    this.baseURL = config.API_BASE_URL;
+    this.timeout = config.API_TIMEOUT;
     this.authToken = null;
+    
+    // 싱글톤 인스턴스 생성
+    this.loadingSpinner = new LoadingSpinner();
+    this.logger = logger; // Logger는 이미 싱글톤 인스턴스
+    this.errorTracker = new ErrorTracker();
+    this.toast = new ToastNotification();
+    this.cookieManager = new CookieManager();
   }
 
   /**
@@ -104,7 +118,7 @@ class ApiClient {
     });
 
     try {
-      LoadingSpinner.show('데이터를 불러오는 중...');
+      this.loadingSpinner.show('데이터를 불러오는 중...');
       
       const response = await this._fetchWithTimeout(url.toString(), {
         method: 'GET',
@@ -112,10 +126,10 @@ class ApiClient {
       });
 
       const data = await this._handleResponse(response);
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       return data;
     } catch (error) {
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       await this._handleError(error, endpoint);
       throw error;
     }
@@ -126,7 +140,7 @@ class ApiClient {
    */
   async post(endpoint, data) {
     try {
-      LoadingSpinner.show('처리 중...');
+      this.loadingSpinner.show('처리 중...');
       
       const response = await this._fetchWithTimeout(`${this.baseURL}${endpoint}`, {
         method: 'POST',
@@ -135,10 +149,10 @@ class ApiClient {
       });
 
       const responseData = await this._handleResponse(response);
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       return responseData;
     } catch (error) {
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       await this._handleError(error, endpoint);
       throw error;
     }
@@ -149,7 +163,7 @@ class ApiClient {
    */
   async put(endpoint, data) {
     try {
-      LoadingSpinner.show('업데이트 중...');
+      this.loadingSpinner.show('업데이트 중...');
       
       const response = await this._fetchWithTimeout(`${this.baseURL}${endpoint}`, {
         method: 'PUT',
@@ -158,10 +172,10 @@ class ApiClient {
       });
 
       const responseData = await this._handleResponse(response);
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       return responseData;
     } catch (error) {
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       await this._handleError(error, endpoint);
       throw error;
     }
@@ -172,7 +186,7 @@ class ApiClient {
    */
   async delete(endpoint) {
     try {
-      LoadingSpinner.show('삭제 중...');
+      this.loadingSpinner.show('삭제 중...');
       
       const response = await this._fetchWithTimeout(`${this.baseURL}${endpoint}`, {
         method: 'DELETE',
@@ -180,10 +194,10 @@ class ApiClient {
       });
 
       const data = await this._handleResponse(response);
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       return data;
     } catch (error) {
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       await this._handleError(error, endpoint);
       throw error;
     }
@@ -194,7 +208,7 @@ class ApiClient {
    */
   async upload(endpoint, formData) {
     try {
-      LoadingSpinner.show('파일 업로드 중...');
+      this.loadingSpinner.show('파일 업로드 중...');
       
       const response = await this._fetchWithTimeout(`${this.baseURL}${endpoint}`, {
         method: 'POST',
@@ -203,10 +217,10 @@ class ApiClient {
       });
 
       const data = await this._handleResponse(response);
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       return data;
     } catch (error) {
-      LoadingSpinner.hide();
+      this.loadingSpinner.hide();
       await this._handleError(error, endpoint);
       throw error;
     }
@@ -217,15 +231,15 @@ class ApiClient {
    */
   async _handleError(error, endpoint) {
     // 에러 로깅
-    Logger.logError(error, { endpoint });
+    this.logger.logError(error, { endpoint });
 
     // 에러 카운트 증가
-    ErrorTracker.incrementErrorCount(endpoint);
+    this.errorTracker.incrementErrorCount(endpoint);
 
     // 401 Unauthorized - 관리자 자동 로그아웃
     if (error.status === 401 && this.authToken) {
-      ToastNotification.show('세션이 만료되었습니다. 다시 로그인해주세요.', 'error');
-      CookieManager.delete(CONFIG.COOKIE_NAMES.JWT_TOKEN);
+      this.toast.show('세션이 만료되었습니다. 다시 로그인해주세요.', 'error');
+      this.cookieManager.delete('adminToken');
       this.authToken = null;
       setTimeout(() => {
         window.location.href = '/admin.html';
@@ -235,19 +249,14 @@ class ApiClient {
 
     // 에러 메시지 표시
     const errorMessage = error.data?.error?.message || error.message || '요청 처리 중 오류가 발생했습니다.';
-    ToastNotification.show(errorMessage, 'error');
+    this.toast.show(errorMessage, 'error');
 
     // 3회 이상 실패 시 관리자 알림
-    if (ErrorTracker.getErrorCount(endpoint) >= CONFIG.RETRY.NOTIFY_ADMIN_THRESHOLD) {
-      await ErrorTracker.notifyAdmin(endpoint, error);
+    if (this.errorTracker.getErrorCount(endpoint) >= 3) {
+      await this.errorTracker.notifyAdmin(endpoint, error);
     }
   }
 }
 
-// 싱글톤 인스턴스
-const apiClient = new ApiClient();
-
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = apiClient;
-}
+export default ApiClient;

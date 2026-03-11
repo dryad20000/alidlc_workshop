@@ -5,18 +5,18 @@
 
 import StorageManager from '../shared/StorageManager.js';
 import ApiClient from '../shared/ApiClient.js';
-import Logger from '../shared/Logger.js';
+import logger from '../shared/Logger.js';
 import Store from '../shared/Store.js';
 import ToastNotification from '../shared/ToastNotification.js';
 import ValidationHelper from '../utils/ValidationHelper.js';
 import XSSDefense from '../utils/XSSDefense.js';
-import { i18n } from '../utils/i18n/I18nService.js';
+import i18nService from '../utils/i18n/I18nService.js';
 
 class CartComponent {
   constructor() {
     this.storage = new StorageManager();
     this.apiClient = new ApiClient();
-    this.logger = new Logger();
+    this.logger = logger;
     this.store = new Store();
     this.toast = new ToastNotification();
     this.validator = new ValidationHelper();
@@ -30,15 +30,14 @@ class CartComponent {
    * @returns {Array} 장바구니 아이템
    */
   loadCart() {
-    const cartData = this.storage.get('cart');
-    return cartData ? JSON.parse(cartData) : [];
+    return this.storage.restore('cart', []);
   }
 
   /**
    * 장바구니 저장
    */
   saveCart() {
-    this.storage.set('cart', JSON.stringify(this.cart));
+    this.storage.save('cart', this.cart);
     this.store.set('cart', this.cart);
   }
 
@@ -71,11 +70,11 @@ class CartComponent {
       }
       
       this.saveCart();
-      this.toast.show(i18n.t('cart.itemAdded'), 'success');
+      this.toast.show(i18nService.t('cart.itemAdded'), 'success');
       return true;
     } catch (error) {
-      this.logger.error('Failed to add item to cart', error);
-      this.toast.show(i18n.t('cart.addFailed'), 'error');
+      this.logger.logError(error, { context: 'Failed to add item to cart' });
+      this.toast.show(i18nService.t('cart.addFailed'), 'error');
       return false;
     }
   }
@@ -101,7 +100,7 @@ class CartComponent {
       this.saveCart();
       return true;
     } catch (error) {
-      this.logger.error('Failed to update quantity', error);
+      this.logger.logError(error, { context: 'Failed to update quantity' });
       return false;
     }
   }
@@ -114,10 +113,10 @@ class CartComponent {
     try {
       this.cart = this.cart.filter(item => item.menuId !== menuId);
       this.saveCart();
-      this.toast.show(i18n.t('cart.itemRemoved'), 'info');
+      this.toast.show(i18nService.t('cart.itemRemoved'), 'info');
       return true;
     } catch (error) {
-      this.logger.error('Failed to remove item', error);
+      this.logger.logError(error, { context: 'Failed to remove item' });
       return false;
     }
   }
@@ -128,7 +127,7 @@ class CartComponent {
   clear() {
     this.cart = [];
     this.saveCart();
-    this.toast.show(i18n.t('cart.cleared'), 'info');
+    this.toast.show(i18nService.t('cart.cleared'), 'info');
   }
 
   /**
@@ -150,7 +149,7 @@ class CartComponent {
       if (this.cart.length === 0) return [];
 
       const menuIds = this.cart.map(item => item.menuId);
-      const response = await this.apiClient.post('/api/customer/menus/batch', {
+      const response = await this.apiClient.post('/customer/menus/batch', {
         menuIds
       });
 
@@ -168,7 +167,7 @@ class CartComponent {
 
       return this.cart;
     } catch (error) {
-      this.logger.error('Failed to enrich cart items', error);
+      this.logger.logError(error, { context: 'Failed to enrich cart items' });
       return this.cart;
     }
   }
@@ -183,9 +182,9 @@ class CartComponent {
 
     const cartHtml = `
       <div class="cart-container">
-        <h2>${i18n.t('cart.title')}</h2>
+        <h2>${i18nService.t('cart.title')}</h2>
         ${enrichedCart.length === 0 ? 
-          `<p class="cart-empty">${i18n.t('cart.empty')}</p>` :
+          `<p class="cart-empty">${i18nService.t('cart.empty')}</p>` :
           `
           <ul class="cart-items" role="list">
             ${enrichedCart.map(item => `
@@ -195,9 +194,9 @@ class CartComponent {
                      class="cart-item-image">
                 <div class="cart-item-info">
                   <h3>${this.xss.escape(item.menuName)}</h3>
-                  <p class="cart-item-price">${item.unitPrice.toLocaleString()}${i18n.t('common.currency')}</p>
+                  <p class="cart-item-price">${item.unitPrice.toLocaleString()}${i18nService.t('common.currency')}</p>
                   ${item.isSoldOut ? 
-                    `<span class="sold-out-badge">${i18n.t('menu.soldOut')}</span>` : 
+                    `<span class="sold-out-badge">${i18nService.t('menu.soldOut')}</span>` : 
                     `
                     <div class="quantity-controls">
                       <button class="btn-quantity-decrease" data-menu-id="${item.menuId}">-</button>
@@ -208,14 +207,14 @@ class CartComponent {
                   }
                 </div>
                 <button class="btn-remove" data-menu-id="${item.menuId}">
-                  ${i18n.t('cart.remove')}
+                  ${i18nService.t('cart.remove')}
                 </button>
               </li>
             `).join('')}
           </ul>
           <div class="cart-summary">
-            <p class="cart-total">${i18n.t('cart.total')}: ${total.toLocaleString()}${i18n.t('common.currency')}</p>
-            <button class="btn-checkout">${i18n.t('cart.checkout')}</button>
+            <p class="cart-total">${i18nService.t('cart.total')}: ${total.toLocaleString()}${i18nService.t('common.currency')}</p>
+            <button class="btn-checkout">${i18nService.t('cart.checkout')}</button>
           </div>
           `
         }

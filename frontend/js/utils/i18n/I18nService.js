@@ -17,7 +17,7 @@ class I18nService {
      */
     async loadTranslations(locale) {
         try {
-            const response = await fetch(`/frontend/js/utils/i18n/locales/${locale}.json`);
+            const response = await fetch(`/js/utils/i18n/locales/${locale}.json`);
             if (!response.ok) {
                 throw new Error(`Failed to load translations for ${locale}`);
             }

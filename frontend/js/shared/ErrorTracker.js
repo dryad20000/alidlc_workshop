@@ -3,6 +3,8 @@
  * API endpoint별 에러 발생 횟수 추적
  */
 
+import config from '../../config.js';
+
 class ErrorTracker {
   constructor() {
     this.errorCounts = new Map();
@@ -58,7 +60,7 @@ class ErrorTracker {
     try {
       const notification = {
         type: 'API_ERROR',
-        message: `API 요청이 ${CONFIG.RETRY.NOTIFY_ADMIN_THRESHOLD}회 이상 실패했습니다.`,
+        message: `API 요청이 3회 이상 실패했습니다.`,
         endpoint,
         errorMessage: error.message,
         errorCount: this.getErrorCount(endpoint),
@@ -66,7 +68,7 @@ class ErrorTracker {
       };
 
       // Backend로 알림 전송
-      await fetch(`${CONFIG.API_BASE_URL}/admin/notifications`, {
+      await fetch(`${config.API_BASE_URL}/admin/notifications`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -107,10 +109,5 @@ class ErrorTracker {
   }
 }
 
-// 싱글톤 인스턴스
-const errorTracker = new ErrorTracker();
-
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = errorTracker;
-}
+export default ErrorTracker;

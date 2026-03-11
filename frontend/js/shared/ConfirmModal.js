@@ -160,10 +160,5 @@ class ConfirmModal {
   }
 }
 
-// 싱글톤 인스턴스
-const confirmModal = new ConfirmModal();
-
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = confirmModal;
-}
+export default ConfirmModal;

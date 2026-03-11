@@ -3,11 +3,13 @@
  * 주문 상태 실시간 업데이트 (동적 Polling)
  */
 
+import config from '../../config.js';
+
 class PollingService {
   constructor() {
     this.intervalId = null;
     this.isRunning = false;
-    this.currentInterval = CONFIG.POLLING.INITIAL_INTERVAL;
+    this.currentInterval = config.POLLING.INITIAL_INTERVAL;
     this.callback = null;
     this.lastData = null;
   }
@@ -17,7 +19,7 @@ class PollingService {
    * @param {function} callback - 데이터 조회 콜백 함수 (async)
    * @param {number} initialInterval - 초기 간격 (밀리초)
    */
-  start(callback, initialInterval = CONFIG.POLLING.INITIAL_INTERVAL) {
+  start(callback, initialInterval = config.POLLING.INITIAL_INTERVAL) {
     if (this.isRunning) {
       console.warn('PollingService is already running');
       return;
@@ -57,10 +59,10 @@ class PollingService {
    * @param {number} newInterval - 새로운 간격 (밀리초)
    */
   updateInterval(newInterval) {
-    if (newInterval < CONFIG.POLLING.MIN_INTERVAL) {
-      newInterval = CONFIG.POLLING.MIN_INTERVAL;
-    } else if (newInterval > CONFIG.POLLING.MAX_INTERVAL) {
-      newInterval = CONFIG.POLLING.MAX_INTERVAL;
+    if (newInterval < config.POLLING.MIN_INTERVAL) {
+      newInterval = config.POLLING.MIN_INTERVAL;
+    } else if (newInterval > config.POLLING.MAX_INTERVAL) {
+      newInterval = config.POLLING.MAX_INTERVAL;
     }
 
     this.currentInterval = newInterval;
@@ -152,10 +154,10 @@ class PollingService {
 
       // 신규 항목이 있으면 간격 단축
       if (changes.newItems.length > 0) {
-        this.updateInterval(CONFIG.POLLING.MIN_INTERVAL);
+        this.updateInterval(config.POLLING.MIN_INTERVAL);
       } else {
         // 신규 항목이 없으면 간격 연장
-        this.updateInterval(CONFIG.POLLING.MAX_INTERVAL);
+        this.updateInterval(config.POLLING.MAX_INTERVAL);
       }
 
       this.lastData = newData;
@@ -163,7 +165,7 @@ class PollingService {
       // Polling 에러는 무시하고 계속 진행
       console.warn('Polling error (continuing):', error);
       // 에러 발생 시 간격 연장
-      this.updateInterval(CONFIG.POLLING.MAX_INTERVAL);
+      this.updateInterval(config.POLLING.MAX_INTERVAL);
     }
   }
 
@@ -195,10 +197,5 @@ class PollingService {
   }
 }
 
-// 싱글톤 인스턴스
-const pollingService = new PollingService();
-
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = pollingService;
-}
+export default PollingService;

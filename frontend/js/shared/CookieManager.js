@@ -133,10 +133,5 @@ class CookieManager {
   }
 }
 
-// 싱글톤 인스턴스
-const cookieManager = new CookieManager();
-
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = cookieManager;
-}
+export default CookieManager;

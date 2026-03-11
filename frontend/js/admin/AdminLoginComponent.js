@@ -5,16 +5,16 @@
 
 import CookieManager from '../shared/CookieManager.js';
 import ApiClient from '../shared/ApiClient.js';
-import Logger from '../shared/Logger.js';
+import logger from '../shared/Logger.js';
 import ToastNotification from '../shared/ToastNotification.js';
 import ValidationHelper from '../utils/ValidationHelper.js';
-import { i18n } from '../utils/i18n/I18nService.js';
+import i18nService from '../utils/i18n/I18nService.js';
 
 class AdminLoginComponent {
   constructor() {
     this.cookieManager = new CookieManager();
     this.apiClient = new ApiClient();
-    this.logger = new Logger();
+    this.logger = logger;
     this.toast = new ToastNotification();
     this.validator = new ValidationHelper();
   }
@@ -42,7 +42,7 @@ class AdminLoginComponent {
       }
 
       // 로그인 API 호출
-      const response = await this.apiClient.post('/api/admin/login', {
+      const response = await this.apiClient.post('/admin/login', {
         username,
         password
       });
@@ -52,15 +52,15 @@ class AdminLoginComponent {
         this.cookieManager.set('adminToken', response.data.token, 16);
         this.cookieManager.set('adminUsername', username, 16);
         
-        this.toast.show(i18n.t('admin.loginSuccess'), 'success');
+        this.toast.show(i18nService.t('admin.loginSuccess'), 'success');
         return true;
       }
 
-      this.toast.show(i18n.t('admin.loginFailed'), 'error');
+      this.toast.show(i18nService.t('admin.loginFailed'), 'error');
       return false;
     } catch (error) {
-      this.logger.error('Admin login failed', error);
-      this.toast.show(i18n.t('admin.loginError'), 'error');
+      this.logger.logError(error, { context: 'Admin login failed' });
+      this.toast.show(i18nService.t('admin.loginError'), 'error');
       return false;
     }
   }
@@ -71,7 +71,7 @@ class AdminLoginComponent {
   logout() {
     this.cookieManager.delete('adminToken');
     this.cookieManager.delete('adminUsername');
-    this.toast.show(i18n.t('admin.logoutSuccess'), 'info');
+    this.toast.show(i18nService.t('admin.logoutSuccess'), 'info');
   }
 
   /**
@@ -89,10 +89,10 @@ class AdminLoginComponent {
   render(container) {
     const loginHtml = `
       <div class="admin-login-container">
-        <h2>${i18n.t('admin.login')}</h2>
+        <h2>${i18nService.t('admin.login')}</h2>
         <form class="admin-login-form" role="form">
           <div class="form-group">
-            <label for="username">${i18n.t('admin.username')}</label>
+            <label for="username">${i18nService.t('admin.username')}</label>
             <input type="text" 
                    id="username" 
                    name="username" 
@@ -102,7 +102,7 @@ class AdminLoginComponent {
                    aria-required="true">
           </div>
           <div class="form-group">
-            <label for="password">${i18n.t('admin.password')}</label>
+            <label for="password">${i18nService.t('admin.password')}</label>
             <input type="password" 
                    id="password" 
                    name="password" 
@@ -112,7 +112,7 @@ class AdminLoginComponent {
                    aria-required="true">
           </div>
           <button type="submit" class="btn-login">
-            ${i18n.t('admin.loginButton')}
+            ${i18nService.t('admin.loginButton')}
           </button>
         </form>
       </div>

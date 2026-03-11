@@ -1,35 +1,36 @@
 -- Sample Menu Data
+-- UTF-8 Encoding
 INSERT INTO menus (menu_name, description, price, category1, category2, is_sold_out, min_quantity, max_quantity) VALUES
-('아메리카노', '진한 에스프레소에 물을 더한 커피', 4500, '음료', '커피', false, 1, 10),
-('카페라떼', '에스프레소에 우유를 더한 부드러운 커피', 5000, '음료', '커피', false, 1, 10),
-('카푸치노', '에스프레소, 우유, 우유 거품이 조화로운 커피', 5000, '음료', '커피', false, 1, 10),
-('바닐라라떼', '바닐라 시럽이 들어간 달콤한 라떼', 5500, '음료', '커피', false, 1, 10),
-('카라멜마끼아또', '카라멜 시럽과 우유가 어우러진 커피', 5500, '음료', '커피', false, 1, 10),
+('Americano', 'Strong espresso with hot water', 4500, 'Beverage', 'Coffee', false, 1, 10),
+('Cafe Latte', 'Espresso with steamed milk', 5000, 'Beverage', 'Coffee', false, 1, 10),
+('Cappuccino', 'Espresso with milk and foam', 5000, 'Beverage', 'Coffee', false, 1, 10),
+('Vanilla Latte', 'Sweet latte with vanilla syrup', 5500, 'Beverage', 'Coffee', false, 1, 10),
+('Caramel Macchiato', 'Coffee with caramel and milk', 5500, 'Beverage', 'Coffee', false, 1, 10),
 
-('녹차라떼', '진한 녹차와 우유의 조화', 5000, '음료', '차', false, 1, 10),
-('홍차', '향긋한 홍차', 4000, '음료', '차', false, 1, 10),
-('유자차', '상큼한 유자가 들어간 따뜻한 차', 4500, '음료', '차', false, 1, 10),
+('Green Tea Latte', 'Rich green tea with milk', 5000, 'Beverage', 'Tea', false, 1, 10),
+('Black Tea', 'Aromatic black tea', 4000, 'Beverage', 'Tea', false, 1, 10),
+('Citron Tea', 'Warm tea with fresh citron', 4500, 'Beverage', 'Tea', false, 1, 10),
 
-('오렌지주스', '신선한 오렌지 주스', 4000, '음료', '주스', false, 1, 10),
-('자몽주스', '상큼한 자몽 주스', 4500, '음료', '주스', false, 1, 10),
-('딸기스무디', '신선한 딸기로 만든 스무디', 5500, '음료', '스무디', false, 1, 10),
+('Orange Juice', 'Fresh orange juice', 4000, 'Beverage', 'Juice', false, 1, 10),
+('Grapefruit Juice', 'Fresh grapefruit juice', 4500, 'Beverage', 'Juice', false, 1, 10),
+('Strawberry Smoothie', 'Fresh strawberry smoothie', 5500, 'Beverage', 'Smoothie', false, 1, 10),
 
-('불고기버거', '한국식 불고기가 들어간 버거', 8000, '식사', '버거', false, 1, 4),
-('치즈버거', '치즈가 듬뿍 들어간 버거', 7500, '식사', '버거', false, 1, 4),
-('새우버거', '통새우가 들어간 버거', 8500, '식사', '버거', false, 1, 4),
+('Bulgogi Burger', 'Korean style beef burger', 8000, 'Meal', 'Burger', false, 1, 4),
+('Cheese Burger', 'Burger with plenty of cheese', 7500, 'Meal', 'Burger', false, 1, 4),
+('Shrimp Burger', 'Burger with whole shrimp', 8500, 'Meal', 'Burger', false, 1, 4),
 
-('김치볶음밥', '매콤한 김치볶음밥', 7000, '식사', '밥', false, 1, 4),
-('오므라이스', '부드러운 계란으로 감싼 볶음밥', 8000, '식사', '밥', false, 1, 4),
+('Kimchi Fried Rice', 'Spicy kimchi fried rice', 7000, 'Meal', 'Rice', false, 1, 4),
+('Omurice', 'Fried rice wrapped in egg', 8000, 'Meal', 'Rice', false, 1, 4),
 
-('까르보나라', '크림 소스 파스타', 9000, '식사', '파스타', false, 1, 4),
-('토마토파스타', '토마토 소스 파스타', 8500, '식사', '파스타', false, 1, 4),
+('Carbonara', 'Cream sauce pasta', 9000, 'Meal', 'Pasta', false, 1, 4),
+('Tomato Pasta', 'Tomato sauce pasta', 8500, 'Meal', 'Pasta', false, 1, 4),
 
-('치즈케이크', '부드러운 치즈케이크', 6000, '디저트', '케이크', false, 1, 4),
-('초콜릿케이크', '진한 초콜릿 케이크', 6000, '디저트', '케이크', false, 1, 4),
-('티라미수', '이탈리아 전통 디저트', 6500, '디저트', '케이크', false, 1, 4),
+('Cheesecake', 'Smooth cheesecake', 6000, 'Dessert', 'Cake', false, 1, 4),
+('Chocolate Cake', 'Rich chocolate cake', 6000, 'Dessert', 'Cake', false, 1, 4),
+('Tiramisu', 'Italian traditional dessert', 6500, 'Dessert', 'Cake', false, 1, 4),
 
-('마카롱', '프랑스 전통 과자 (5개)', 8000, '디저트', '과자', false, 1, 4),
-('쿠키', '바삭한 쿠키 (5개)', 5000, '디저트', '과자', false, 1, 4);
+('Macaron', 'French traditional cookie (5pcs)', 8000, 'Dessert', 'Cookie', false, 1, 4),
+('Cookie', 'Crispy cookies (5pcs)', 5000, 'Dessert', 'Cookie', false, 1, 4);
 
 -- Sample Table Session (for testing)
 INSERT INTO table_sessions (table_number, session_token, is_active) VALUES

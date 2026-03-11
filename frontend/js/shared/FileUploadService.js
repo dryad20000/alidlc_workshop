@@ -3,6 +3,8 @@
  * 파일 업로드 처리 (검증 포함)
  */
 
+import config from '../../config.js';
+
 class FileUploadService {
   /**
    * 파일 업로드
@@ -36,16 +38,16 @@ class FileUploadService {
     }
 
     // 파일 형식 검증
-    if (!CONFIG.FILE_UPLOAD.ALLOWED_TYPES.includes(file.type)) {
+    if (!config.FILE_UPLOAD.ALLOWED_TYPES.includes(file.type)) {
       return {
         isValid: false,
-        error: `지원하지 않는 파일 형식입니다. (${CONFIG.FILE_UPLOAD.ALLOWED_EXTENSIONS.join(', ')})`,
+        error: `지원하지 않는 파일 형식입니다. (${config.FILE_UPLOAD.ALLOWED_EXTENSIONS.join(', ')})`,
       };
     }
 
     // 파일 크기 검증
-    if (file.size > CONFIG.FILE_UPLOAD.MAX_SIZE) {
-      const maxSizeMB = CONFIG.FILE_UPLOAD.MAX_SIZE / (1024 * 1024);
+    if (file.size > config.FILE_UPLOAD.MAX_SIZE) {
+      const maxSizeMB = config.FILE_UPLOAD.MAX_SIZE / (1024 * 1024);
       return {
         isValid: false,
         error: `파일 크기가 너무 큽니다. (최대 ${maxSizeMB}MB)`,

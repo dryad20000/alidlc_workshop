@@ -3,11 +3,15 @@
  * 클라이언트 에러 로깅 (Backend 전송 포함)
  */
 
+import CookieManager from './CookieManager.js';
+import config from '../../config.js';
+
 class Logger {
   constructor() {
     this.logQueue = [];
     this.isProcessing = false;
     this.maxQueueSize = 50;
+    this.cookieManager = new CookieManager();
   }
 
   /**
@@ -65,17 +69,28 @@ class Logger {
     }
 
     // 세션 정보 추가 (있는 경우)
-    const sessionId = CookieManager.get(CONFIG.COOKIE_NAMES.SESSION_ID);
-    const tableId = Store.getState('auth.tableId');
+    const sessionId = this.cookieManager.get('sessionId');
+    const tableNumber = this.cookieManager.get('tableNumber');
 
     if (sessionId) {
-      entry.sessionId = SensitiveInfoMasker.mask(sessionId, 'uuid');
+      entry.sessionId = this._maskSensitiveInfo(sessionId);
     }
-    if (tableId) {
-      entry.tableId = SensitiveInfoMasker.mask(tableId, 'uuid');
+    if (tableNumber) {
+      entry.tableNumber = tableNumber;
     }
 
     return entry;
+  }
+
+  /**
+   * 민감 정보 마스킹
+   * @private
+   */
+  _maskSensitiveInfo(value) {
+    if (!value) return value;
+    const str = String(value);
+    if (str.length <= 8) return '****';
+    return str.substring(0, 4) + '****' + str.substring(str.length - 4);
   }
 
   /**
@@ -98,7 +113,7 @@ class Logger {
 
     sensitiveKeys.forEach(key => {
       if (sanitized[key]) {
-        sanitized[key] = SensitiveInfoMasker.mask(sanitized[key], 'generic');
+        sanitized[key] = this._maskSensitiveInfo(sanitized[key]);
       }
     });
 
@@ -185,7 +200,7 @@ class Logger {
   async _sendToBackend(logs) {
     try {
       // LoadingSpinner를 표시하지 않음 (백그라운드 작업)
-      const response = await fetch(`${CONFIG.API_BASE_URL}/logs`, {
+      const response = await fetch(`${config.API_BASE_URL}/logs`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -194,11 +209,12 @@ class Logger {
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to send logs: ${response.statusText}`);
+        // 404나 다른 오류는 조용히 무시 (로그 엔드포인트가 구현되지 않을 수 있음)
+        return;
       }
     } catch (error) {
-      // 전송 실패는 콘솔에만 출력
-      console.error('Error sending logs to backend:', error);
+      // 전송 실패는 조용히 무시 (콘솔에도 출력하지 않음)
+      // 로그 전송 실패로 인한 무한 루프 방지
     }
   }
 
@@ -238,6 +254,4 @@ window.addEventListener('unhandledrejection', (event) => {
 });
 
 // ES6 모듈로 내보내기
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = logger;
-}
+export default logger;
