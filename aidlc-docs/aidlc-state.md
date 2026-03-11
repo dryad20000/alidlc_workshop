@@ -30,9 +30,9 @@
 - [x] Units Generation (COMPLETED)
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Functional Design - EXECUTE (per-unit)
-- [ ] NFR Requirements - EXECUTE (per-unit)
-- [ ] NFR Design - EXECUTE (per-unit)
+- [x] Functional Design - COMPLETED (Frontend Unit)
+- [x] NFR Requirements - COMPLETED (Frontend Unit)
+- [-] NFR Design - IN PROGRESS (Frontend Unit)
 - [ ] Infrastructure Design - SKIP
 - [ ] Code Generation - EXECUTE (per-unit)
 - [ ] Build and Test - EXECUTE
@@ -41,7 +41,7 @@
 - [ ] Operations - PLACEHOLDER
 
 ## Current Status
-- **Lifecycle Phase**: INCEPTION → CONSTRUCTION
-- **Current Stage**: Units Generation Complete
-- **Next Stage**: CONSTRUCTION PHASE - Functional Design (Frontend Unit)
-- **Status**: Ready to proceed to CONSTRUCTION PHASE
+- **Lifecycle Phase**: CONSTRUCTION
+- **Current Stage**: NFR Requirements (Frontend Unit) - Complete
+- **Next Stage**: NFR Design (Frontend Unit)
+- **Status**: Awaiting user approval to proceed to NFR Design
